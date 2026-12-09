@@ -34,6 +34,23 @@ Punya banyak akun AI tapi capek bolak-balik login, buka tutup browser, dan kehil
 
 ---
 
+## 🌙 Premium Dark UI 2.0 — Tampilan Baru
+
+Tampilan HP kini jauh lebih premium dan nyaman dipakai lama:
+
+- **Header brand baru** — monogram DL dengan label AI ACCOUNT HUB.
+- **Search bar rounded** — pencarian akun dan chat dengan kontras premium.
+- **Filter jadi chip horizontal** — filter provider dan filter akun lebih cepat disentuh dan digeser.
+- **Pindah Cepat jadi panel terpisah** — area pindah akun kini punya panel sendiri dengan border dan surface gelap yang tegas.
+- **Empty state kartu terpusat** — saat belum ada chat, tampil kartu rapi dengan ikon, tipografi, dan tombol aksi yang jelas.
+- **Daftar percakapan panel rounded** — tiap percakapan dalam panel membulat dengan pemisah halus.
+- **Navigasi bawah floating dock** — bilah bawah mengambang dengan indikator tab aktif yang mudah dilihat.
+- **Palet navy gelap, aksen ungu-biru** — gelap yang elegan, nyaman di mata, dan tetap terasa premium.
+
+Semua perubahan ini hanya pada tampilan — cara memakai akun, grup, browser, kontak, dan pengaturan tetap sama seperti sebelumnya.
+
+---
+
 ## 🚀 Fitur Unggulan
 
 | Fitur | Yang kamu dapatkan |
@@ -87,7 +104,26 @@ Pengaturan ada di kiri bawah (desktop) atau tab **Saya → Pengaturan Aplikasi**
 
 ---
 
-## Desktop & iOS
+## 📦 Membangun APK Android (GitHub Actions)
+
+Tidak butuh Android Studio maupun keystore untuk versi debug.
+
+### Versi debug — paling cepat, tanpa keystore
+
+1. Buat repo baru di GitHub, tanpa README.
+2. Upload seluruh isi folder ini ke repo tersebut. Pastikan `package.json` dan folder `.github` ada di root.
+3. Buka tab **Actions** → workflow **Build installers** → **Run workflow** → pilih `android_variant: debug` → **Run workflow**.
+4. Tunggu sampai hijau (sekitar 10–30 menit untuk build pertama), lalu unduh artifact **`android-arm64-debug`** dan install `account-manager-debug.apk` di HP.
+
+### Versi release — bertanda tangan, untuk pemakaian jangka panjang
+
+1. Buat keystore dan simpan 4 secret di repo (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) — **jangan pernah membagikan keystore atau passwordnya ke siapa pun.**
+2. Jalankan workflow yang sama dengan `android_variant: release`, lalu unduh artifact release-nya.
+3. **Penting:** APK debug dan release memakai tanda tangan berbeda sehingga tidak bisa saling menimpa. Sebelum uninstall versi debug, export dulu cadangan `.dlam` dari dalam aplikasi (**Saya → Sinkronisasi terenkripsi → Cadangan terenkripsi**), lalu setelah install versi release, impor cadangan tersebut.
+
+Fitur **Periksa pembaruan** di dalam aplikasi akan mengarah ke Release repo ini — publikasikan Release di repo ini agar pembaruan otomatis menemukan versi baru.
+
+### Desktop & iOS
 
 Workflow yang sama juga membangun **macOS (DMG)** dan **Windows (installer NSIS)**, serta **iOS (IPA tanpa tanda tangan)**. Semua artifact tersedia di tab Actions setelah build selesai.
 

@@ -1450,8 +1450,7 @@ function loadSavedThemeMode(): ThemeMode {
   } catch {
     // ignore storage errors
   }
-  // Premium Dark UI is the default for fresh installations.
-  return "dark";
+  return "system";
 }
 
 function effectiveTheme(): "light" | "dark" {
@@ -8064,7 +8063,13 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
 
   return `
     <div class="mobile-im-header wx-mob-header">
-      <div class="mobile-im-title">${tHtml("DL Akun Manager (2)")}</div>
+      <div class="mobile-im-brand">
+        <span class="mobile-im-brand-mark" aria-hidden="true">DL</span>
+        <span class="mobile-im-brand-copy">
+          <span class="mobile-im-title">${tHtml("DL Akun Manager")}</span>
+          <span class="mobile-im-subtitle">AI ACCOUNT HUB</span>
+        </span>
+      </div>
       <div class="mobile-im-header-actions">
         <button id="mobile-quick-menu-btn" class="ghost-icon-btn mobile-plus-btn" type="button" title="${tHtml("Menu cepat")}" aria-label="${tHtml("Menu cepat")}">${ICON_PLUS}</button>
       </div>
@@ -11045,7 +11050,7 @@ function render(): void {
               ? renderMobileMeTab(snapshot)
               : renderMobileContactsTab(snapshot);
       root.innerHTML = `
-        <div class="mobile-shell mobile-im-shell wx-mobile${dlCompactView ? " dl-compact" : ""}">
+        <div class="mobile-shell mobile-im-shell wx-mobile dl-premium-mobile${dlCompactView ? " dl-compact" : ""}">
           <div class="mobile-im-body">${mobileBodyHtml}</div>
           <nav class="mobile-bottom-nav" aria-label="${tHtml("Navigasi utama")}">
             <button class="mobile-nav-item ${mobileTab === "messages" ? "active" : ""}" data-mobile-tab="messages" type="button">
