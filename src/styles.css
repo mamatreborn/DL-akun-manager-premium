@@ -11901,3 +11901,116 @@ button, input, textarea, select { font-family: var(--font-sans); font-size: 14px
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+/* ==========================================================================
+   DL DESIGN SYSTEM 4.0 — Putih ala Gambar 2
+   Menggantikan palet 3.0 (biru vivid) dengan bahasa visual gambar referensi:
+   latar PUTIH, primer gradien ungu-biru, kartu membulat besar, bayangan lembut.
+   Prinsip beku tetap berlaku: TIDAK mengubah ID, data-*, event handler,
+   login, cookies, API/koneksi, fungsi tombol, submenu, atau opsi pengaturan.
+   Lapisan ini di-append setelah lapisan 3.0 sehingga menang atasnya.
+   Mode gelap dipertahankan sebagai versi gelap gambar 2 (navy + gradien).
+   ========================================================================== */
+
+/* --- A. Token 4.0: putih bersih + gradien ungu-biru --- */
+:root {
+  --primary: #6d28d9;
+  --primary-hover: #5b21b6;
+  --primary-soft: rgba(124, 58, 237, 0.12);
+  --accent: #2563eb;
+  --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  --rail-bg: #f1f5f9;
+  --rail-hover: #e2e8f0;
+  --rail-active: #ede9fe;
+  --list-bg: #ffffff;
+  --stage-bg: #ffffff;
+  --card-hover: #f8fafc;
+  --card-active: #ede9fe;
+  --card-active-border: #c4b5fd;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #64748b;
+  --bg: #ffffff;
+  --bg-soft: #f8fafc;
+  --surface: #ffffff;
+  --card-bg: #ffffff;
+  --panel-bg: #f8fafc;
+  --text: var(--text-main);
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.10);
+}
+
+:root[data-theme="dark"] {
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-soft: rgba(139, 92, 246, 0.22);
+  --accent: #3b82f6;
+  --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  --rail-bg: #111827;
+  --rail-hover: #1f2937;
+  --rail-active: #2e1a5e;
+  --list-bg: #0f172a;
+  --stage-bg: #0b1220;
+  --card-hover: #1e293b;
+  --card-active: #2e1a5e;
+  --card-active-border: #6d28d9;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --text-main: #f8fafc;
+  --text-sub: #cbd5e1;
+  --text-muted: #94a3b8;
+  --bg: #0b1220;
+  --bg-soft: #111827;
+  --surface: #0f172a;
+  --card-bg: #0f172a;
+  --panel-bg: #111827;
+  --text: var(--text-main);
+}
+
+/* --- B. Latar putih di seluruh shell --- */
+html, body, #app, .desktop-shell, .mobile-shell, .wx-desktop, .group-chat-stage, .cue-direct-stage { background: var(--bg); }
+.service-rail { background: var(--rail-bg); }
+.middle-column { background: var(--surface); }
+
+/* --- C. Gradien ungu-biru (ciri gambar 2) --- */
+.btn.primary, .wx-tool-chip.active, .dl-filter-pill.active, .settings-tab-btn.active, .sync-tab-btn.active { background: var(--primary-gradient); border-color: transparent; color: #fff; box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35); }
+.group-send-btn { background: var(--primary-gradient); border-color: transparent; color: #fff; }
+.mobile-nav-item.active { background: var(--primary-soft); color: var(--primary); }
+.rail-brand-img, .me-profile-logo { box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35); }
+.empty-icon-circle { background: var(--primary-gradient); color: #fff; }
+.empty-icon-circle svg, .empty-icon-circle span { color: #fff; }
+
+/* --- D. Kartu putih membulat besar ala gambar 2 --- */
+.account-row, .wx-chat-row, .wx-contact-row, .group-row, .im-chat-row, .direct-topic-item, .setting-row, .setting-field, .sync-section, .skill-card, .ext-agent-card, .pool-account-item, .me-cell, .me-profile-card, .me-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.account-row.active, .wx-chat-row.active { background: var(--card-active); border-color: var(--card-active-border); }
+.modal-card, .settings-modal-card, .sync-modal-card, .group-modal-card, .group-knowledge-modal-card, .media-preview-modal-card, .dashboard-modal-card { background: var(--surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+
+/* --- E. Banner sambutan dasbor (gaya "Selamat Datang!" gambar 2) --- */
+.dash-welcome { background: var(--primary-gradient); color: #fff; border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35); }
+.dash-welcome-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.dash-welcome-sub { font-size: 13px; line-height: 1.5; opacity: 0.92; margin-top: 4px; }
+.dash-kpi-card { border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.dash-kpi-val { color: var(--text-main); }
+.dash-alerts-box { border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+
+/* --- F. Search, chip, dan navigasi bawah ala gambar 2 --- */
+.chat-search-bar, .mobile-search-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill); box-shadow: var(--shadow-sm); }
+.wx-tool-chip, .dl-filter-pill, .preset-chip, .toolbar-chip, .wx-chat-filter-pill { background: var(--surface); border: 1px solid var(--border-strong); }
+.mobile-bottom-nav { background: var(--surface); border-top: 1px solid var(--border); border-radius: 24px 24px 0 0; box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08); }
+.mobile-nav-item.active .mobile-nav-label { color: var(--primary); }
+
+/* --- G. Header & judul: hitam pekat di atas putih, mudah dibaca --- */
+.modal-title, .group-chat-title, .mobile-im-title, .me-profile-name { color: var(--text-main); }
+.group-chat-header, .cue-direct-header, .mobile-im-header { background: var(--surface); }
+.group-composer, .group-input-wrap, .cue-direct-composer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+
+/* --- H. Responsif: KPI dasbor 2 kolom di HP --- */
+@media (max-width: 640px) {
+  .dash-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-welcome-title { font-size: 18px; }
+}

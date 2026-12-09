@@ -51,16 +51,16 @@ Semua perubahan ini hanya pada tampilan — cara memakai akun, grup, browser, ko
 
 ---
 
-## ☀️ Design System 3.0 — Terang & Mudah Dibaca
+## 🤍 Design System 4.0 — Putih dengan Gradien Ungu-Biru
 
-Rombak tampilan menyeluruh, dari halaman utama sampai halaman terdalam — tanpa mengubah satu pun fitur, login, cookie, API, tombol, atau pengaturan:
+Rombak tampilan menyeluruh mengikuti desain referensi, dengan latar belakang putih — tanpa mengubah satu pun fitur, login, cookie, API, tombol, atau pengaturan:
 
-- **Palet terang bersih** — latar terang, permukaan putih, teks hampir-hitam dengan kontras tinggi, primer biru vivid.
-- **Font lebih mudah dibaca** — ukuran dasar lebih besar, jarak baris lebih lega, judul lebih tebal.
-- **Komponen konsisten** — kartu, tombol, input, chip, dan modal memakai radius, jarak, dan bayangan yang sama di semua layar, desktop maupun mobile.
-- **Dasbor lebih elegan** — kartu KPI besar dengan penanda status berwarna, alert tampil sebagai kartu bersih, dan filter berbentuk pill.
+- **Latar putih bersih** — permukaan putih, teks hampir-hitam dengan kontras tinggi, mudah dibaca.
+- **Gradien ungu-biru** — tombol utama, chip aktif, tab aktif, dan banner sambutan memakai gradien ungu ke biru.
+- **Kartu membulat besar** — daftar akun, chat, kontak, pengaturan, dan modal memakai radius 20–24px dengan bayangan lembut, sama di semua layar, desktop maupun mobile.
+- **Dasbor "Selamat Datang!"** — banner sambutan gradien di atas kartu KPI, alert tampil sebagai kartu bersih, dan filter berbentuk pill.
 
-Detail lengkap: `OVERHAUL-3.0-NOTES.md`.
+Detail lengkap: `OVERHAUL-4.0-NOTES.md`.
 
 ---
 

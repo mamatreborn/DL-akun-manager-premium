@@ -7313,6 +7313,10 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     return `
       <div class="${modalOverlayClass()}" role="dialog" aria-modal="true">
         <div class="modal-card dashboard-modal-card">
+          <div class="dash-welcome">
+            <div class="dash-welcome-title">${tHtml("Selamat Datang!")}</div>
+            <div class="dash-welcome-sub">${tHtml("Kelola akun AI Anda dengan mudah dan aman")}</div>
+          </div>
           <div class="dash-head-row">
             <div>
               <div class="modal-title">${tHtml("Dasbor kuota dan status masuk")}</div>
