@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DL Akun Manager</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span id="status-pill" class="status-pill is-disconnected">Belum terhubung</span>
+          <span id="engine-badge" class="engine-badge hidden">CDP</span>
+          <span id="version-badge" class="version-badge"></span>
+        </div>
+        <div class="topbar-right">
+          <button id="refresh-btn" class="icon-btn" type="button" title="Muat ulang akun">↻</button>
+          <button id="lang-btn" class="icon-btn" type="button" title="Switch Language">EN</button>
+          <button id="settings-toggle-btn" class="icon-btn" type="button" title="Pengaturan koneksi">⚙</button>
+        </div>
+      </header>
+
+      <div id="update-banner" class="update-banner hidden"></div>
+
+      <section id="settings-drawer" class="settings-drawer hidden">
+        <div class="drawer-row">
+          <label for="cfg-port" id="lbl-port">Port lokal</label>
+          <input id="cfg-port" type="number" min="1024" max="65535" value="17865" />
+        </div>
+        <div class="drawer-row">
+          <label for="cfg-token" id="lbl-token">Kunci pairing</label>
+          <input id="cfg-token" type="password" placeholder="Salin kunci dari pengaturan DL Akun Manager" autocomplete="off" />
+        </div>
+        <div class="drawer-actions">
+          <button id="cfg-save-btn" class="btn primary" type="button">Simpan & sambungkan ulang</button>
+        </div>
+        <div id="cfg-hint" class="drawer-hint">Aktifkan layanan di DL Akun Manager desktop "Pengaturan → Pendamping Chrome" lalu salin kunci pairing.</div>
+      </section>
+
+      <section class="controls">
+        <div class="control-row">
+          <select id="account-select" class="account-select">
+            <option value="">Hubungkan dulu ke DL Akun Manager desktop...</option>
+          </select>
+        </div>
+        <div class="control-row mode-row">
+          <div class="mode-tabs" role="tablist">
+            <button id="mode-chat-btn" class="mode-tab active" type="button">Tanya halaman</button>
+            <button id="mode-agent-btn" class="mode-tab" type="button">Otomatisasi</button>
+          </div>
+          <div class="toggles">
+            <label class="toggle-chip" id="wrap-include-page">
+              <input id="opt-include-page" type="checkbox" checked />
+              <span id="lbl-include-page">Sertakan halaman</span>
+            </label>
+            <label class="toggle-chip" id="wrap-include-shot" title="Hanya berlaku untuk akun yang mendukung input gambar">
+              <input id="opt-include-shot" type="checkbox" />
+              <span id="lbl-include-shot">Sertakan tangkapan layar</span>
+            </label>
+            <button id="clip-note-btn" class="icon-btn clip-note-btn" type="button" title="Simpan isi halaman ke notebook">Simpan</button>
+          </div>
+        </div>
+        <div id="clip-drawer" class="clip-drawer hidden">
+          <input id="clip-title-input" class="clip-input" type="text" placeholder="Judul catatan (kosongkan untuk memakai judul halaman)" />
+          <div class="clip-row">
+            <select id="clip-mode-select" class="clip-select">
+              <option value="create">Catatan baru</option>
+              <option value="append">Tambahkan ke catatan</option>
+            </select>
+            <select id="clip-scope-select" class="clip-select">
+              <option value="auto">Otomatis (pakai yang dipilih jika ada)</option>
+              <option value="page">Seluruh teks halaman yang terlihat</option>
+            </select>
+          </div>
+          <select id="clip-target-note-select" class="clip-select hidden"></select>
+          <div class="clip-actions">
+            <span id="clip-status" class="clip-status"></span>
+            <button id="clip-close-btn" class="btn ghost mini" type="button">Tutup</button>
+            <button id="clip-save-btn" class="btn primary mini" type="button">Simpan ke notebook</button>
+          </div>
+        </div>
+      </section>
+
+      <main id="feed" class="feed">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-title" id="empty-title">Kendalikan browser dengan AI apa pun di DL Akun Manager</div>
+          <div class="empty-desc" id="empty-desc">Mendukung Muse, Hark, Cue, ChatGPT Dot, Xiaodou, dan API/CLI kustom, dengan sesi login dan proxy tiap akun tetap terpisah.</div>
+        </div>
+      </main>
+
+      <div id="action-banner" class="action-banner hidden"></div>
+
+      <footer class="composer">
+        <textarea
+          id="prompt-input"
+          class="prompt-input"
+          rows="2"
+          placeholder="Tulis pertanyaan atau tugas web yang ingin diotomatisasi (Enter untuk kirim, Shift+Enter untuk baris baru)"
+        ></textarea>
+        <div class="composer-actions">
+          <button id="clear-btn" class="btn ghost" type="button">Bersihkan</button>
+          <button id="takeover-btn" class="btn warn hidden" type="button">Ambil alih</button>
+          <button id="stop-btn" class="btn danger hidden" type="button">Berhenti</button>
+          <button id="send-btn" class="btn primary" type="button">Kirim</button>
+        </div>
+      </footer>
+    </div>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

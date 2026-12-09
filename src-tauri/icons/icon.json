@@ -1,0 +1,5 @@
+{
+  "default": "../../public/logos/app-logo.png",
+  "bg_color": "#000000",
+  "android_fg": "android-foreground.png"
+}

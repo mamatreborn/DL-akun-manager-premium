@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "DL Akun Manager"
+  },
+  "extDesc": {
+    "message": "Hubungkan Chrome ke aplikasi desktop DL Akun Manager agar Muse, Hark, Cue, Dot, Xiaodou, dan model kustom dapat membaca halaman dan mengoperasikan Chrome dengan aman."
+  },
+  "actionTitle": {
+    "message": "Buka Panel Samping DL Akun Manager"
+  }
+}

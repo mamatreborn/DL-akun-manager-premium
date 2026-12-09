@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "DL Akun Manager Browser Companion"
+  },
+  "extDesc": {
+    "message": "Connect to local DL Akun Manager Desktop so Muse, Hark, Cue, Dot, Xiaodou and custom models can safely read pages and automate Chrome."
+  },
+  "actionTitle": {
+    "message": "Open DL Akun Manager Side Panel"
+  }
+}
