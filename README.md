@@ -51,6 +51,19 @@ Semua perubahan ini hanya pada tampilan — cara memakai akun, grup, browser, ko
 
 ---
 
+## ☀️ Design System 3.0 — Terang & Mudah Dibaca
+
+Rombak tampilan menyeluruh, dari halaman utama sampai halaman terdalam — tanpa mengubah satu pun fitur, login, cookie, API, tombol, atau pengaturan:
+
+- **Palet terang bersih** — latar terang, permukaan putih, teks hampir-hitam dengan kontras tinggi, primer biru vivid.
+- **Font lebih mudah dibaca** — ukuran dasar lebih besar, jarak baris lebih lega, judul lebih tebal.
+- **Komponen konsisten** — kartu, tombol, input, chip, dan modal memakai radius, jarak, dan bayangan yang sama di semua layar, desktop maupun mobile.
+- **Dasbor lebih elegan** — kartu KPI besar dengan penanda status berwarna, alert tampil sebagai kartu bersih, dan filter berbentuk pill.
+
+Detail lengkap: `OVERHAUL-3.0-NOTES.md`.
+
+---
+
 ## 🚀 Fitur Unggulan
 
 | Fitur | Yang kamu dapatkan |
